@@ -1,0 +1,479 @@
+/* --- LUXURY DESIGN SYSTEM v3.0 (Clean Modern) --- */
+:root {
+    --bg-dark: #0a040a;
+    --rose-deep: #4a001e;
+    --purple-royal: #1e0030;
+    --accent-gold: #d4af37;
+    --accent-silver: #e0e0e0;
+    --accent-white: #ffffff;
+    --text-muted: rgba(255, 255, 255, 0.75);
+    --glass-bg: rgba(255, 255, 255, 0.04);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glow-shadow: 0 0 50px rgba(212, 175, 55, 0.15);
+}
+
+/* --- Base Setup --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--accent-silver);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    perspective: 1000px;
+}
+
+/* --- Deep Ambient Atmosphere --- */
+.ambient-glow {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 150vw;
+    height: 150vh;
+    z-index: -2;
+    background: radial-gradient(circle, var(--rose-deep) 0%, var(--purple-royal) 40%, var(--bg-dark) 80%);
+    opacity: 0.6;
+    animation: pulseAtmosphere 12s ease-in-out infinite alternate;
+}
+
+@keyframes pulseAtmosphere {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(1.1);
+        opacity: 0.7;
+    }
+}
+
+.noise-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.07;
+    background-image: url('https://grainy-gradients.vercel.app/noise.svg');
+    pointer-events: none;
+    mix-blend-mode: overlay;
+}
+
+#luxury-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.lux-particle {
+    position: absolute;
+    color: var(--accent-gold);
+    opacity: 0;
+    filter: blur(1px);
+    animation: luxSparkle 4s ease-in-out infinite;
+}
+
+@keyframes luxSparkle {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    50% {
+        transform: scale(1.2);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+/* --- Refined Header Branding --- */
+#persistent-header {
+    position: fixed;
+    bottom: 2.5rem;
+    right: 2.5rem;
+    z-index: 100;
+    opacity: 0;
+    transition: opacity 2s ease, transform 2s ease;
+    transform: translateY(20px);
+}
+
+#persistent-header.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.header-logo {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    font-size: 1.1rem;
+    letter-spacing: 4px;
+    /* Clean spacing */
+    color: var(--text-muted);
+    text-transform: uppercase;
+    /* Modern look */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.header-logo span {
+    color: var(--accent-gold);
+    font-size: 1rem;
+    filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.5));
+}
+
+/* --- Intro Overlay --- */
+#intro-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 500;
+    pointer-events: none;
+}
+
+#intro-text {
+    font-family: 'Outfit', sans-serif;
+    font-size: 4rem;
+    font-weight: 800;
+    /* Bold Sans-Serif */
+    color: var(--accent-white);
+    letter-spacing: -2px;
+    opacity: 0;
+    filter: blur(20px);
+    transition: all 2s cubic-bezier(0.16, 1, 0.3, 1);
+    background: linear-gradient(to right, #fff, #d4af37, #fff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% auto;
+    animation: shineText 5s linear infinite;
+    text-transform: uppercase;
+}
+
+@keyframes shineText {
+    to {
+        background-position: 200% center;
+    }
+}
+
+#intro-text.appear {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+}
+
+#intro-text.shrink {
+    transform: translateY(-100px) scale(0.9);
+    opacity: 0;
+    filter: blur(10px);
+}
+
+/* --- Premium Glass Card --- */
+.premium-card {
+    width: 88vw;
+    max-width: 420px;
+    background: rgba(20, 10, 20, 0.4);
+    /* Darker base */
+    backdrop-filter: blur(60px) saturate(180%);
+    -webkit-backdrop-filter: blur(60px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    /* Highlight top edge */
+    border-radius: 35px;
+    padding: 3.5rem 2.5rem;
+    box-shadow:
+        0 40px 80px -20px rgba(0, 0, 0, 0.8),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+    /* Inner ring */
+    position: relative;
+    z-index: 10;
+    opacity: 0;
+    transform: scale(0.9) translateY(30px);
+    transition: all 1.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.premium-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 35px;
+    background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.1), transparent 60%);
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.premium-card.reveal-card {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+.card-inner {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+/* --- Typography Content --- */
+.typewriter-box {
+    margin-bottom: 2rem;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.9rem;
+}
+
+.text-line {
+    font-size: 1.25rem;
+    /* Clean Sans */
+    color: var(--accent-silver);
+    font-weight: 300;
+    line-height: 1.6;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+    letter-spacing: 0.3px;
+}
+
+.text-line.reveal {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.question-text {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 2.5rem;
+    background: linear-gradient(135deg, #fff 30%, #ffb7c5 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -1px;
+    filter: drop-shadow(0 5px 15px rgba(255, 77, 109, 0.2));
+}
+
+/* --- Luxury Buttons --- */
+.button-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 1s ease 0.5s;
+}
+
+.button-wrapper.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.lux-btn {
+    padding: 1.1rem 2.4rem;
+    border-radius: 16px;
+    border: none;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    text-transform: uppercase;
+}
+
+.btn-yes {
+    background: linear-gradient(135deg, #eee 0%, #fff 100%);
+    color: var(--bg-dark);
+    box-shadow: 0 10px 30px rgba(255, 255, 255, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-yes::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.6s;
+}
+
+.btn-yes:hover::after {
+    transform: translateX(100%);
+}
+
+.btn-yes:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 40px rgba(255, 255, 255, 0.3);
+}
+
+.btn-no {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-muted);
+    backdrop-filter: blur(10px);
+}
+
+.btn-no:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: var(--accent-white);
+}
+
+/* --- Final Screen --- */
+.celebration-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: var(--accent-gold);
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+}
+
+.celebration-msg {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+}
+
+.surprise-gif-box {
+    width: 100%;
+    max-width: 260px;
+    margin: 0 auto;
+    border-radius: 25px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+    transform: rotate(-2deg);
+    transition: transform 3s ease-in-out;
+}
+
+.surprise-gif-box:hover {
+    transform: rotate(2deg) scale(1.02);
+}
+
+.premium-gif {
+    width: 100%;
+    display: block;
+}
+
+.lux-btn.secondary {
+    margin-top: 2.5rem;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--text-muted);
+}
+
+.lux-btn.secondary:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+}
+
+/* --- Controls --- */
+.floating-controls {
+    position: fixed;
+    top: 2.5rem;
+    left: 2.5rem;
+    z-index: 1000;
+}
+
+.ctrl-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--accent-white);
+    font-size: 1.2rem;
+    cursor: pointer;
+    backdrop-filter: blur(15px);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.ctrl-icon:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: scale(1.1) rotate(10deg);
+    box-shadow: 0 0 25px var(--glow-shadow);
+}
+
+/* --- Utilities --- */
+.hidden {
+    display: none !important;
+}
+
+/* --- Mobile Queries --- */
+@media (max-width: 480px) {
+    .premium-card {
+        padding: 3rem 1.8rem;
+        width: 90vw;
+        border-radius: 30px;
+    }
+
+    .question-text {
+        font-size: 2rem;
+    }
+
+    #intro-text {
+        font-size: 3rem;
+    }
+
+    .text-line {
+        font-size: 1.1rem;
+    }
+
+    #persistent-header {
+        bottom: 1.5rem;
+        right: 50%;
+        transform: translateX(50%);
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+    }
+
+    #persistent-header.show {
+        transform: translateX(50%);
+        /* keep centered */
+    }
+
+    .header-logo {
+        justify-content: center;
+    }
+}

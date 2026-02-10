@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>My Special Someone ❤️</title>
+    <!-- Clean Sans-Serif Fonts Only -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="luxury-dark">
+    <!-- Intro Branding -->
+    <div id="intro-overlay">
+        <h1 id="intro-text">HI My ASHH</h1>
+    </div>
+
+    <!-- Luxury Ambient Background -->
+    <div class="ambient-glow"></div>
+    <div id="luxury-particles"></div>
+    <div class="noise-overlay"></div>
+
+    <!-- Persistent Header Title (Visible after intro) -->
+    <header id="persistent-header" class="hidden">
+        <span class="header-logo">ASHH ❤️</span>
+    </header>
+
+    <audio id="bg-music" loop>
+        <source src="Tujhe Dekha To Ye Jana Sanam - Bgm.mp3" type="audio/mpeg">
+    </audio>
+
+    <main id="main-container" class="hidden">
+        <!-- Main Question Card -->
+        <section id="screen-question" class="premium-card active">
+            <div class="card-inner">
+                <div class="typewriter-box">
+                    <p id="msg-1" class="text-line"></p>
+                    <p id="msg-2" class="text-line"></p>
+                    <p id="msg-3" class="text-line"></p>
+                </div>
+
+                <div id="interactive-area" class="fade-in-section">
+                    <!-- Question will be typed out by JS -->
+                    <h2 id="main-question" class="question-text"></h2>
+                    <div class="button-wrapper">
+                        <button id="btn-yes" class="lux-btn btn-yes">Yes, Forever ❤️</button>
+                        <button id="btn-no" class="lux-btn btn-no">No</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Surprise Card -->
+        <section id="screen-success" class="premium-card hidden">
+            <div class="card-inner">
+                <h1 class="celebration-title">I'm the luckiest! ✨</h1>
+                <p class="celebration-msg">You make my heart skip a beat every single time <br>adareimage umma katee
+                    umma umma ummma.</p>
+                <div class="surprise-gif-box">
+                    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/MDJ9IbxxvDUQM/giphy.gif"
+                        alt="Cute Cat" class="premium-gif">
+                </div>
+                <button id="restart-btn" class="lux-btn secondary">Replay ↻</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Controls -->
+    <div class="floating-controls">
+        <button id="music-btn" class="ctrl-icon" aria-label="Toggle Music">🎵</button>
+    </div>
+
+    <!-- External Script -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
